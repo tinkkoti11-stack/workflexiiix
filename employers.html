@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Employers - FlexWork</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #4a9ecc; --accent: #ff6b35; --dark-bg: #0f1724; --light-bg: #ffffff; --text-primary: #0f1724; --text-secondary: #586574; --border-color: rgba(74, 158, 204, 0.15); --shadow: 0 12px 32px rgba(74, 158, 204, 0.15); }
+        [data-theme="dark"] { --dark-bg: #0f1724; --light-bg: #1a2642; --text-primary: #e6f2ff; --text-secondary: #99b4d1; --border-color: rgba(92, 187, 246, 0.2); }
+        html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--light-bg); color: var(--text-primary); line-height: 1.6; transition: background 0.4s ease, color 0.4s ease; }
+        body[data-theme="dark"] { background: var(--dark-bg); }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(20px); } }
+        @keyframes slideInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .navbar { position: sticky; top: 0; z-index: 100; background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); box-shadow: var(--shadow); animation: slideInDown 0.5s ease-out; }
+        body[data-theme="dark"] .navbar { background: rgba(18, 18, 18, 0.85); border-bottom-color: rgba(92, 187, 246, 0.12); }
+        .navbar-container { max-width: 1400px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 32px; }
+        .navbar-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 900; font-size: 1.25rem; color: var(--primary); }
+        .logo-icon { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; }
+        .navbar-menu { display: flex; gap: 32px; align-items: center; }
+        .nav-link { text-decoration: none; color: var(--text-primary); font-weight: 600; transition: color 0.3s ease; position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.3s ease; }
+        .nav-link:hover { color: var(--accent); }
+        .nav-link:hover::after { width: 100%; }
+        .navbar-actions { display: flex; gap: 16px; align-items: center; }
+        .theme-toggle { background: transparent; border: 0; cursor: pointer; font-size: 1.3rem; transition: transform 0.3s ease; }
+        .theme-toggle:hover { transform: rotate(22deg); }
+        .btn { padding: 11px 24px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: all 0.3s ease; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+        .btn-outline { color: var(--primary); background: transparent; border: 2px solid var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; box-shadow: var(--shadow); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(74, 158, 204, 0.25); }
+        body[data-theme="dark"] .btn-outline:hover { background: #5cbaf6; color: #0f1724; }
+        .hamburger { display: none; flex-direction: column; gap: 6px; background: transparent; border: 0; cursor: pointer; padding: 8px; }
+        .hamburger span { width: 28px; height: 3px; background: var(--primary); border-radius: 2px; transition: all 0.3s ease; }
+        .hero-premium { position: relative; min-height: 700px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 100px 40px; background: linear-gradient(135deg, #ffffff 0%, #f8fbfd 50%, rgba(74, 158, 204, 0.03) 100%); }
+        body[data-theme="dark"] .hero-premium { background: linear-gradient(135deg, #0f1724 0%, #1a2642 50%, rgba(92, 187, 246, 0.04) 100%); }
+        .hero-decorative { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+        .gradient-blob { position: absolute; border-radius: 50%; filter: blur(100px); }
+        .blob-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(74, 158, 204, 0.25), transparent); top: -200px; right: -100px; animation: float 18s ease-in-out infinite; }
+        .blob-2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(255, 107, 53, 0.15), transparent); bottom: -150px; left: -100px; animation: float 22s ease-in-out infinite reverse; }
+        body[data-theme="dark"] .blob-1 { background: radial-gradient(circle, rgba(92, 187, 246, 0.2), transparent); }
+        body[data-theme="dark"] .blob-2 { background: radial-gradient(circle, rgba(255, 138, 91, 0.12), transparent); }
+        .hero-content { position: relative; z-index: 2; text-align: center; max-width: 800px; animation: fadeInUp 0.8s ease-out; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 10px; padding: 12px 28px; background: rgba(74, 158, 204, 0.1); border: 2px solid var(--primary); border-radius: 50px; font-size: 0.9rem; font-weight: 700; color: var(--primary); margin-bottom: 20px; animation: slideInDown 0.6s ease-out 0.1s backwards; }
+        body[data-theme="dark"] .hero-badge { background: rgba(92, 187, 246, 0.15); border-color: #5cbaf6; color: #5cbaf6; }
+        .hero-title { font-size: 4rem; font-weight: 900; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 20px; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: slideInDown 0.7s ease-out 0.2s backwards; }
+        body[data-theme="dark"] .hero-title { background: linear-gradient(135deg, #5cbaf6, #ff8a5b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-description { font-size: 1.15rem; line-height: 1.8; color: var(--text-secondary); max-width: 600px; margin: 0 auto 32px; animation: slideInDown 0.8s ease-out 0.3s backwards; }
+        .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; animation: slideInDown 0.9s ease-out 0.4s backwards; }
+        .content-section { max-width: 1200px; margin: 0 auto; padding: 80px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+        .content-text h2 { font-size: 2.5rem; font-weight: 900; margin-bottom: 16px; color: var(--text-primary); }
+        .content-text p { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px; }
+        .features-list { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+        .feature-item { display: flex; gap: 16px; padding: 16px; background: rgba(255, 255, 255, 0.6); border-radius: 12px; border: 1.5px solid var(--border-color); backdrop-filter: blur(20px); transition: all 0.3s ease; }
+        body[data-theme="dark"] .feature-item { background: rgba(26, 38, 66, 0.5); }
+        .feature-item:hover { transform: translateX(8px); }
+        .feature-icon { font-size: 1.8rem; flex-shrink: 0; }
+        .feature-text h3 { font-weight: 700; margin-bottom: 4px; }
+        .feature-text p { font-size: 0.9rem; margin: 0; }
+        .faq-section { max-width: 1000px; margin: 0 auto; padding: 80px 40px; text-align: center; }
+        .section-title { font-size: 2.8rem; font-weight: 900; margin-bottom: 48px; text-align: center; color: var(--text-primary); }
+        .faq-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
+        .faq-item { text-align: left; padding: 24px; background: rgba(255, 255, 255, 0.6); border: 1.5px solid var(--border-color); border-radius: 16px; backdrop-filter: blur(20px); cursor: pointer; transition: all 0.3s ease; }
+        body[data-theme="dark"] .faq-item { background: rgba(26, 38, 66, 0.5); }
+        .faq-item:hover { background: rgba(255, 255, 255, 0.8); border-color: var(--primary); transform: translateY(-4px); box-shadow: var(--shadow); }
+        .faq-question { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 1.05rem; color: var(--text-primary); }
+        .faq-icon { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%; color: white; transition: transform 0.3s ease; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-top: 0; }
+        .faq-item.active .faq-answer { max-height: 200px; margin-top: 12px; }
+        footer { background: rgba(255, 255, 255, 0.5); border-top: 1px solid var(--border-color); padding: 48px 40px 28px; text-align: center; }
+        body[data-theme="dark"] footer { background: rgba(18, 18, 18, 0.5); border-top-color: rgba(92, 187, 246, 0.12); }
+        .footer-links { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+        .footer-links a { text-decoration: none; color: var(--primary); font-weight: 700; transition: color 0.3s ease; }
+        .footer-links a:hover { color: var(--accent); }
+        .footer-bottom { color: var(--text-secondary); font-size: 0.9rem; }
+        @media (max-width: 768px) { .navbar-container { padding: 0 20px; } .navbar-menu { display: none; } .hamburger { display: flex; } .hero-premium { padding: 60px 24px; min-height: auto; } .hero-title { font-size: 2.8rem; } .content-section { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; } .section-title { font-size: 2rem; } }
+        @media (max-width: 480px) { .navbar-container { padding: 0 16px; height: 60px; } .hero-premium { padding: 40px 16px; } .hero-title { font-size: 2rem; } .hero-cta { flex-direction: column; } .hero-cta .btn { width: 100%; } .content-section { padding: 40px 16px; } .section-title { font-size: 1.6rem; } footer { padding: 32px 16px; } }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo"><div class="logo-icon">F</div><span>Flex<strong>Work</strong></span></a>
+            <nav class="navbar-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about-uss.html" class="nav-link">About</a>
+                <a href="employers.html" class="nav-link active">Employers</a>
+                <a href="contact-uss.html" class="nav-link">Contact</a>
+            </nav>
+            <div class="navbar-actions">
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+                <a href="auth.html#login" class="btn btn-outline">Login</a>
+                <a href="auth.html#signup" class="btn btn-primary">Start Hiring</a>
+            </div>
+            <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <section class="hero-premium">
+        <div class="hero-decorative"><div class="gradient-blob blob-1"></div><div class="gradient-blob blob-2"></div></div>
+        <div class="hero-content">
+            <div class="hero-badge"><span>🚀</span><span>Hiring Simplified</span></div>
+            <h1 class="hero-title">Find Top Remote Talent in Minutes</h1>
+            <p class="hero-description">
+                Access a curated pool of 10 million verified professionals ready to work. Our platform streamlines the entire hiring process, from posting to onboarding. Build your dream remote team with pre-vetted candidates who are actively seeking meaningful work opportunities.
+            </p>
+            <div class="hero-cta">
+                <button class="btn btn-primary" onclick="alert('Starting your hiring journey!')">Start Hiring Now</button>
+                <a href="contact-uss.html" class="btn btn-outline">Request Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="content-text">
+            <h2>Hire Faster, Hire Better</h2>
+            <p>
+                Stop wasting time sifting through unqualified candidates. Every professional on FlexWork has been verified and is actively seeking remote opportunities. Our matching algorithm finds the best fits for your specific needs, saving you weeks of recruitment time.
+            </p>
+            <p>
+                Whether you're a startup scaling your team or an enterprise expanding departments, FlexWork handles the heavy lifting so you can focus on what matters: building great products with great people.
+            </p>
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <div class="feature-text">
+                        <h3>Verified Professionals</h3>
+                        <p>Every candidate is pre-screened and verified for quality and authenticity.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-text">
+                        <h3>Quick Onboarding</h3>
+                        <p>Streamlined process gets your new hire productive within days, not weeks.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💼</div>
+                    <div class="feature-text">
+                        <h3>Global Talent</h3>
+                        <p>Access professionals across 180+ countries speaking 50+ languages.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-text">
+            <h2>Our Employer Solutions</h2>
+            <p>
+                FlexWork offers comprehensive recruitment solutions designed for modern businesses. From posting to hiring, we simplify every step of the remote recruitment process with cutting-edge technology and expert support.
+            </p>
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-text">
+                        <h3>Smart Job Posting</h3>
+                        <p>Our platform automatically recommends qualified candidates based on your requirements.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📞</div>
+                    <div class="feature-text">
+                        <h3>Dedicated Support</h3>
+                        <p>Our recruitment specialists guide you through every stage of the hiring process.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-text">
+                        <h3>Transparent Pricing</h3>
+                        <p>No hidden fees. Pay only for what you use with flexible plans for any budget.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <h2>Employer FAQs</h2>
+        <div class="faq-grid">
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question"><span>How much does it cost to post a job?</span><div class="faq-icon">▼</div></div>
+                <p class="faq-answer">Our flexible pricing starts at $199 for a single job posting. We also offer packages for multiple postings and dedicated recruiting services. Contact our sales team for custom enterprise solutions.</p>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question"><span>How long does the hiring process typically take?</span><div class="faq-icon">▼</div></div>
+                <p class="faq-answer">With pre-vetted candidates, most companies fill positions within 2-4 weeks. Some urgent roles are filled in days. Our recruitment specialists can accelerate the process if needed.</p>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question"><span>Can I see candidate profiles before contacting them?</span><div class="faq-icon">▼</div></div>
+                <p class="faq-answer">Yes! Browse comprehensive profiles including experience, skills, portfolio links, and verified work history. Filter candidates by skills, location, availability, and expertise.</p>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question"><span>What if I don't find the right candidate?</span><div class="faq-icon">▼</div></div>
+                <p class="faq-answer">We offer a satisfaction guarantee. If you don't hire from our platform, we'll work with you to find better matches or refund your posting fee.</p>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question"><span>Do you handle background checks?</span><div class="faq-icon">▼</div></div>
+                <p class="faq-answer">We provide verification services for employment history, identity, and basic background checks. You can also integrate with your preferred background check providers.</p>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question"><span>What support do you provide after hiring?</span><div class="faq-icon">▼</div></div>
+                <p class="faq-answer">Our team supports the entire process including onboarding guidance, integration support, and ongoing HR compliance assistance for remote workers.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about-uss.html">About</a>
+            <a href="employers.html">Employers</a>
+            <a href="contact-uss.html">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 FlexWork. All rights reserved. | Empowering remote professionals worldwide.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const isDark = body.hasAttribute('data-theme');
+            if (isDark) {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        window.addEventListener('load', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+            }
+        });
+
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navbarMenu = document.querySelector('.navbar-menu');
+
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', () => {
+                navbarMenu.style.display = navbarMenu.style.display === 'flex' ? 'none' : 'flex';
+                hamburgerBtn.setAttribute('aria-expanded', 
+                    hamburgerBtn.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navbarMenu.style.display = 'none';
+                    hamburgerBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+
+        function toggleFAQ(item) {
+            item.classList.toggle('active');
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
